@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atueyi Emmanuel | Software Engineer & Web Consultant</title>
+  
+  <!-- Favicon with Letter A -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23dc2626%22/><text x=%2250%22 y=%2272%22 font-size=%2265%22 font-family=%22system-ui, sans-serif%22 font-weight=%22bold%22 fill=%22%23ffffff%22 text-anchor=%22middle%22>A</text></svg>">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#09090b',
+            charcoal: '#121215',
+            crimson: '#dc2626',
+            crimsonHover: '#b91c1c',
+            whatsapp: '#25D366',
+            whatsappHover: '#20ba5a',
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-obsidian text-zinc-100 font-sans antialiased selection:bg-crimson selection:text-white overflow-x-hidden">
+
+  <!-- Urgency Countdown Banner -->
+  <div class="bg-crimson/15 border-b border-crimson/30 py-2.5 px-4 text-center text-xs sm:text-sm font-medium">
+    <span class="text-crimson font-bold uppercase tracking-wider mr-2">⚡ Q2 Booking Window:</span>
+    <span>Next client slot opens in:</span>
+    <span id="countdown" class="font-mono font-bold text-white bg-crimson/30 px-2 py-0.5 rounded ml-1.5">00d 00h 00m 00s</span>
+  </div>
+
+  <!-- Navigation with Glassmorphism -->
+  <header class="sticky top-0 z-50 bg-obsidian/80 backdrop-blur-md border-b border-crimson/20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between">
+      <a href="#home" class="text-base sm:text-xl font-bold tracking-tight">
+        ATUEYI <span class="text-crimson">EMMANUEL</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-5 lg:gap-6 text-sm">
+        <a href="#home" id="nav-home" class="nav-link text-crimson font-semibold transition">Home</a>
+        <a href="#services" id="nav-services" class="nav-link text-zinc-400 hover:text-crimson transition">Services</a>
+        <a href="#playground" id="nav-playground" class="nav-link text-zinc-400 hover:text-crimson transition">Playground</a>
+        <a href="#terminal" id="nav-terminal" class="nav-link text-zinc-400 hover:text-crimson transition">Terminal</a>
+        <a href="#estimator" id="nav-estimator" class="nav-link text-zinc-400 hover:text-crimson transition">Calculator</a>
+        <a href="#work" id="nav-work" class="nav-link text-zinc-400 hover:text-crimson transition">Work</a>
+        <a href="#testimonials" id="nav-testimonials" class="nav-link text-zinc-400 hover:text-crimson transition">Testimonials</a>
+        <a href="#faq" id="nav-faq" class="nav-link text-zinc-400 hover:text-crimson transition">FAQ</a>
+        <a href="#resume" onclick="alert('CV download link goes here!')" class="text-xs text-zinc-300 hover:text-white border border-zinc-700 hover:border-crimson px-3 py-1.5 rounded transition">
+          CV / Resume
+        </a>
+        <button onclick="openModal()" class="px-4 py-2 bg-crimson hover:bg-crimsonHover text-white font-medium rounded-md transition shadow-md shadow-crimson/20 cursor-pointer">
+          Start a Project
+        </button>
+      </nav>
+
+      <!-- Mobile Actions: Hire Me + Hamburger Button -->
+      <div class="flex items-center gap-2.5 md:hidden">
+        <button onclick="openModal()" class="px-3 py-1.5 bg-crimson hover:bg-crimsonHover text-white text-xs font-semibold rounded transition cursor-pointer">
+          Hire Me
+        </button>
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="p-2 rounded-lg bg-charcoal/80 backdrop-blur border border-zinc-800 hover:border-crimson/60 text-zinc-200 focus:outline-none transition">
+          <svg id="icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="icon-close" class="w-5 h-5 hidden text-crimson" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Glass Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-charcoal/90 backdrop-blur-xl border-t border-zinc-800 px-4 pt-3 pb-5 space-y-2 shadow-2xl">
+      <a href="#home" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-crimson bg-obsidian/80 transition">Home</a>
+      <a href="#services" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:bg-obsidian/80 hover:text-crimson transition">Services</a>
+      <a href="#playground" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:bg-obsidian/80 hover:text-crimson transition">Playground</a>
+      <a href="#terminal" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:bg-obsidian/80 hover:text-crimson transition">Terminal</a>
+      <a href="#estimator" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:bg-obsidian/80 hover:text-crimson transition">Calculator</a>
+      <a href="#work" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:bg-obsidian/80 hover:text-crimson transition">Work</a>
+      <a href="#testimonials" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:bg-obsidian/80 hover:text-crimson transition">Testimonials</a>
+      <a href="#faq" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:bg-obsidian/80 hover:text-crimson transition">FAQ</a>
+      <div class="pt-2 grid grid-cols-2 gap-2">
+        <a href="#resume" onclick="alert('Download CV clicked!')" class="text-center px-3 py-2.5 bg-charcoal border border-zinc-700 text-zinc-200 text-xs font-semibold rounded-lg transition">
+          Download CV
+        </a>
+        <button onclick="openModal()" class="mobile-link w-full text-center px-4 py-2.5 bg-crimson hover:bg-crimsonHover text-white text-xs font-bold rounded-lg transition shadow-md shadow-crimson/20 cursor-pointer">
+          Start Project
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="relative overflow-hidden max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-24">
+    <div class="pointer-events-none absolute -top-24 -right-24 w-72 sm:w-96 h-72 sm:h-96 rounded-full bg-crimson/15 blur-3xl"></div>
+
+    <div class="grid md:grid-cols-12 gap-8 sm:gap-12 items-center relative z-10">
+      <div class="md:col-span-7 text-center md:text-left">
+        <!-- Live Status & Local Time Badge -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-charcoal/90 border border-zinc-800 text-zinc-300 text-[11px] sm:text-xs font-medium mb-5 sm:mb-6 shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+          <span>Available for Hire</span>
+          <span class="text-zinc-600">|</span>
+          <span id="local-time" class="font-mono text-zinc-400">Loading time...</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight mb-5 sm:mb-6">
+          I build fast, scalable web applications that <span class="text-crimson">grow your business.</span>
+        </h1>
+        <p class="text-base sm:text-lg md:text-xl text-zinc-400 leading-relaxed mb-8 sm:mb-10">
+          Hi, I’m <strong class="text-white">Atueyi Emmanuel</strong>—a Software Engineer & Web Developer helping startups and businesses turn complex ideas into high-converting digital products.
+        </p>
+        <div class="flex flex-col sm:flex-row justify-center md:justify-start gap-3 sm:gap-4">
+          <button onclick="openModal()" class="w-full sm:w-auto text-center px-6 py-3.5 bg-crimson hover:bg-crimsonHover text-white font-semibold rounded-lg transition shadow-lg shadow-crimson/25 cursor-pointer">
+            Book a Free Consultation
+          </button>
+          <a href="#resume" onclick="alert('Download CV clicked!')" class="w-full sm:w-auto text-center px-6 py-3.5 bg-charcoal/80 backdrop-blur hover:bg-zinc-900 border border-crimson/30 text-white font-semibold rounded-lg transition">
+            Download Resume / CV
+          </a>
+        </div>
+      </div>
+
+      <div class="md:col-span-5 flex flex-col items-center justify-center w-full mt-4 md:mt-0">
+        <div class="relative w-full max-w-sm rounded-2xl overflow-hidden border border-crimson/40 bg-charcoal/40 backdrop-blur-2xl p-4 shadow-2xl shadow-crimson/25 group">
+          <div class="relative h-72 sm:h-80 w-full rounded-xl overflow-hidden bg-obsidian flex items-center justify-center">
+            <img src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcTv7fr1nknEzxsa3jqiW3TJiEc5xQDV5HQLPtOLqu8-frNWFq3hk_sYCnm3VBn8AykY6z1EpXy3oKQ7_uI" alt="Atueyi Emmanuel Software Engineer Portrait" class="absolute inset-0 w-full h-full object-cover opacity-90 group-hover:scale-105 transition duration-700" />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/95 via-obsidian/40 to-transparent"></div>
+          </div>
+          <div class="pt-4 pb-2 px-2 text-center">
+            <p class="text-sm font-semibold text-white">Atueyi Emmanuel</p>
+            <p class="text-xs text-crimson font-medium">Software Engineer & Consultant</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="bg-charcoal/60 backdrop-blur-md border-y border-zinc-800/80 py-16 sm:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <h2 class="text-2xl sm:text-3xl font-bold mb-2 sm:mb-3">How I Can Help You</h2>
+      <p class="text-zinc-400 text-sm sm:text-base mb-8 sm:mb-12 max-w-2xl">Tailored engineering solutions designed for speed, reliability, and measurable ROI.</p>
+      
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-obsidian/80 backdrop-blur border border-zinc-800 rounded-xl overflow-hidden hover:border-crimson transition flex flex-col group">
+          <div class="relative h-40 sm:h-44 w-full overflow-hidden border-b border-zinc-800">
+            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=1000" alt="Full-stack code editor" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
+            <div class="absolute bottom-3 left-4 sm:left-6 w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-obsidian/90 border border-crimson/50 text-crimson flex items-center justify-center font-bold text-xs sm:text-sm shadow-md">01</div>
+          </div>
+          <div class="p-5 sm:p-6 flex-1">
+            <h3 class="text-lg sm:text-xl font-bold mb-2 sm:mb-3">Full-Stack Web Apps</h3>
+            <p class="text-zinc-400 text-xs sm:text-sm leading-relaxed">
+              End-to-end development of custom web platforms, dashboards, and SaaS products built with modern frameworks and clean architecture.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-obsidian/80 backdrop-blur border border-zinc-800 rounded-xl overflow-hidden hover:border-crimson transition flex flex-col group">
+          <div class="relative h-40 sm:h-44 w-full overflow-hidden border-b border-zinc-800">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=1000" alt="Startup rocket launch" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
+            <div class="absolute bottom-3 left-4 sm:left-6 w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-obsidian/90 border border-crimson/50 text-crimson flex items-center justify-center font-bold text-xs sm:text-sm shadow-md">02</div>
+          </div>
+          <div class="p-5 sm:p-6 flex-1">
+            <h3 class="text-lg sm:text-xl font-bold mb-2 sm:mb-3">MVP Rapid Launch</h3>
+            <p class="text-zinc-400 text-xs sm:text-sm leading-relaxed">
+              Go from concept to a production-ready Minimum Viable Product in weeks so you can validate your market and onboard users fast.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-obsidian/80 backdrop-blur border border-zinc-800 rounded-xl overflow-hidden hover:border-crimson transition flex flex-col group">
+          <div class="relative h-40 sm:h-44 w-full overflow-hidden border-b border-zinc-800">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=1000" alt="Performance dashboard" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
+            <div class="absolute bottom-3 left-4 sm:left-6 w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-obsidian/90 border border-crimson/50 text-crimson flex items-center justify-center font-bold text-xs sm:text-sm shadow-md">03</div>
+          </div>
+          <div class="p-5 sm:p-6 flex-1">
+            <h3 class="text-lg sm:text-xl font-bold mb-2 sm:mb-3">Performance & Tech Audits</h3>
+            <p class="text-zinc-400 text-xs sm:text-sm leading-relaxed">
+              Speed optimization, API integrations, bug resolution, and architectural consulting to scale existing web applications smoothly.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive UI Component Playground Section -->
+  <section id="playground" class="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+    <div class="text-center mb-10">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-crimson/10 border border-crimson/40 text-crimson text-[11px] sm:text-xs font-semibold uppercase tracking-wider mb-3">
+        Interactive Preview
+      </div>
+      <h2 class="text-2xl sm:text-3xl font-bold mb-2">Live UI Component Playground</h2>
+      <p class="text-zinc-400 text-sm sm:text-base">Test out responsive micro-widgets and interactive components built directly with Tailwind CSS & JavaScript.</p>
+    </div>
+
+    <div class="bg-charcoal/90 backdrop-blur-xl border border-crimson/40 rounded-2xl overflow-hidden shadow-2xl">
+      <div class="bg-obsidian px-4 py-3 border-b border-zinc-800 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-red-500 inline-block"></span>
+          <span class="w-3 h-3 rounded-full bg-yellow-500 inline-block"></span>
+          <span class="w-3 h-3 rounded-full bg-green-500 inline-block"></span>
+          <span class="text-xs text-zinc-400 font-mono ml-2">ui-sandbox.tsx</span>
+        </div>
+        <div class="flex items-center gap-1.5 bg-obsidian/80 p-1 rounded-lg border border-zinc-800 text-xs font-medium">
+          <button onclick="switchPlaygroundTab('metric')" id="tab-metric" class="px-3 py-1.5 rounded-md bg-crimson text-white transition">Metric Card</button>
+          <button onclick="switchPlaygroundTab('toggle')" id="tab-toggle" class="px-3 py-1.5 rounded-md text-zinc-400 hover:text-white transition">Theme Toggle</button>
+          <button onclick="switchPlaygroundTab('counter')" id="tab-counter" class="px-3 py-1.5 rounded-md text-zinc-400 hover:text-white transition">Live Counter</button>
+        </div>
+      </div>
+
+      <div class="p-8 sm:p-12 bg-obsidian/60 min-h-[280px] flex items-center justify-center">
+        <div id="panel-metric" class="playground-panel w-full max-w-md bg-charcoal border border-zinc-800 rounded-xl p-6 shadow-xl">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <p class="text-xs text-zinc-400 uppercase tracking-wider">Active Deployments</p>
+              <h4 class="text-3xl font-bold text-white mt-1">128<span class="text-crimson">.4k</span></h4>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-green-500/10 text-green-400 text-xs font-semibold border border-green-500/30">+14.2% this week</span>
+          </div>
+          <div class="w-full bg-zinc-800 h-2 rounded-full overflow-hidden">
+            <div class="bg-crimson h-full rounded-full w-[78%]" style="width: 78%;"></div>
+          </div>
+          <p class="text-[11px] text-zinc-500 mt-3">Simulated live server telemetry metric.</p>
+        </div>
+
+        <div id="panel-toggle" class="playground-panel hidden w-full max-w-md bg-charcoal border border-zinc-800 rounded-xl p-6 text-center shadow-xl space-y-4">
+          <h4 class="text-lg font-bold text-white">Dynamic Color Accent Switcher</h4>
+          <p class="text-xs text-zinc-400">Click to preview how brand palettes adapt in real-time.</p>
+          <div class="flex justify-center gap-3 pt-2">
+            <button onclick="setAccentTheme('crimson')" class="w-10 h-10 rounded-full bg-red-600 border-2 border-white shadow-lg focus:outline-none cursor-pointer"></button>
+            <button onclick="setAccentTheme('emerald')" class="w-10 h-10 rounded-full bg-emerald-500 border-2 border-transparent hover:border-white shadow-lg focus:outline-none cursor-pointer"></button>
+            <button onclick="setAccentTheme('indigo')" class="w-10 h-10 rounded-full bg-indigo-600 border-2 border-transparent hover:border-white shadow-lg focus:outline-none cursor-pointer"></button>
+          </div>
+          <p id="theme-status" class="text-xs text-crimson font-mono pt-1">Current Theme: Crimson Obsidian</p>
+        </div>
+
+        <div id="panel-counter" class="playground-panel hidden w-full max-w-md bg-charcoal border border-zinc-800 rounded-xl p-6 text-center shadow-xl space-y-4">
+          <h4 class="text-lg font-bold text-white">Interactive State Controller</h4>
+          <div class="text-4xl font-extrabold font-mono text-crimson my-2" id="playground-count">0</div>
+          <div class="flex justify-center gap-3">
+            <button onclick="adjustCounter(-1)" class="px-4 py-2 bg-obsidian hover:bg-zinc-900 border border-zinc-700 text-white rounded-lg text-sm font-bold transition cursor-pointer">- Decrement</button>
+            <button onclick="adjustCounter(1)" class="px-4 py-2 bg-crimson hover:bg-crimsonHover text-white rounded-lg text-sm font-bold transition cursor-pointer">+ Increment</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Developer Terminal -->
+  <section id="terminal" class="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+    <div class="text-center mb-8">
+      <h2 class="text-2xl sm:text-3xl font-bold mb-2">Interactive CLI Terminal</h2>
+      <p class="text-zinc-400 text-sm">Type commands below like a true developer. Try typing <code class="text-crimson bg-crimson/10 px-1.5 py-0.5 rounded">help</code> or <code class="text-crimson bg-crimson/10 px-1.5 py-0.5 rounded">skills</code>.</p>
+    </div>
+
+    <div class="bg-charcoal/95 border border-crimson/40 rounded-2xl overflow-hidden shadow-2xl font-mono text-xs sm:text-sm">
+      <div class="bg-obsidian px-4 py-3 border-b border-zinc-800 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-red-500 inline-block"></span>
+          <span class="w-3 h-3 rounded-full bg-yellow-500 inline-block"></span>
+          <span class="w-3 h-3 rounded-full bg-green-500 inline-block"></span>
+          <span class="text-xs text-zinc-400 ml-2">guest@atueyi-emmanuel:~</span>
+        </div>
+        <span class="text-[11px] text-crimson uppercase tracking-wider">Bash 5.2.15</span>
+      </div>
+
+      <div id="terminal-screen" class="p-5 sm:p-6 h-64 overflow-y-auto space-y-2 text-zinc-300 bg-obsidian/70">
+        <p class="text-zinc-500">Welcome to Atueyi Emmanuel's interactive shell v2.6.0</p>
+        <p class="text-zinc-500">Type <span class="text-crimson font-bold">help</span> to view available commands.</p>
+        <br>
+      </div>
+
+      <form id="terminal-form" onsubmit="handleTerminalCommand(event)" class="bg-obsidian px-4 py-3 border-t border-zinc-800 flex items-center gap-2">
+        <span class="text-crimson font-bold">➜</span>
+        <span class="text-zinc-500">~</span>
+        <input id="terminal-input" type="text" autocomplete="off" placeholder="type a command..." class="w-full bg-transparent text-white focus:outline-none font-mono text-xs sm:text-sm" />
+      </form>
+    </div>
+  </section>
+
+  <!-- Interactive Project Cost Estimator -->
+  <section id="estimator" class="max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+    <div class="text-center mb-10">
+      <h2 class="text-2xl sm:text-3xl font-bold mb-2">Interactive Cost Estimator</h2>
+      <p class="text-zinc-400 text-sm sm:text-base">Customize your project scope to preview instant timeline and budget estimates.</p>
+    </div>
+
+    <div class="bg-charcoal/80 backdrop-blur-md border border-crimson/30 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6">
+      <div>
+        <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-3">1. Select Project Type</label>
+        <div id="estimator-buttons" class="grid sm:grid-cols-3 gap-3">
+          <button type="button" onclick="setProjectType(1500, 'Landing Page / MVP', '2 Weeks', 0)" class="p-4 rounded-xl bg-obsidian border border-crimson text-left transition proj-btn font-medium text-sm cursor-pointer">
+            <span class="block text-white font-bold mb-1">Landing Page / MVP</span>
+            <span class="text-xs text-zinc-400">Est. $1,500 • 2 Weeks</span>
+          </button>
+          <button type="button" onclick="setProjectType(3500, 'Full-Stack Web App', '4 Weeks', 1)" class="p-4 rounded-xl bg-obsidian/60 border border-zinc-800 text-left transition proj-btn font-medium text-sm hover:border-crimson/50 cursor-pointer">
+            <span class="block text-white font-bold mb-1">Full-Stack Web App</span>
+            <span class="text-xs text-zinc-400">Est. $3,500 • 4 Weeks</span>
+          </button>
+          <button type="button" onclick="setProjectType(6000, 'Enterprise SaaS / Custom', '6+ Weeks', 2)" class="p-4 rounded-xl bg-obsidian/60 border border-zinc-800 text-left transition proj-btn font-medium text-sm hover:border-crimson/50 cursor-pointer">
+            <span class="block text-white font-bold mb-1">Enterprise SaaS</span>
+            <span class="text-xs text-zinc-400">Est. $6,000+ • 6+ Weeks</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <span class="block text-xs uppercase tracking-wider text-zinc-400 mb-1">Estimated Investment</span>
+          <div id="est-price" class="text-3xl font-extrabold text-crimson">$1,500</div>
+        </div>
+        <div>
+          <span class="block text-xs uppercase tracking-wider text-zinc-400 mb-1">Estimated Timeline</span>
+          <div id="est-time" class="text-xl font-bold text-white">2 Weeks</div>
+        </div>
+        <button onclick="openModal()" class="px-6 py-3 bg-crimson hover:bg-crimsonHover text-white font-bold rounded-lg transition text-sm shadow-lg shadow-crimson/20 cursor-pointer">
+          Lock in this Quote →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Selected Work Section -->
+  <section id="work" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+    <h2 class="text-2xl sm:text-3xl font-bold mb-2 sm:mb-3">Selected Work</h2>
+    <p class="text-zinc-400 text-sm sm:text-base mb-8 sm:mb-12 max-w-2xl">Real problems solved with clean engineering. Replace these placeholders with your best projects.</p>
+
+    <div class="grid md:grid-cols-2 gap-6 sm:gap-8">
+      <article class="bg-charcoal/80 backdrop-blur border border-zinc-800 rounded-xl overflow-hidden flex flex-col justify-between hover:border-crimson transition group">
+        <div>
+          <div class="relative h-44 sm:h-48 w-full overflow-hidden bg-obsidian border-b border-zinc-800">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=1000" alt="FinTech Dashboard" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-transparent to-transparent"></div>
+          </div>
+          <div class="p-6 sm:p-8">
+            <div class="flex items-center justify-between text-[11px] sm:text-xs text-crimson font-semibold uppercase tracking-wider mb-3">
+              <span>FinTech / Web Platform</span>
+              <span>2026</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold mb-3">PayFlow Dashboard</h3>
+            <p class="text-zinc-400 text-xs sm:text-sm leading-relaxed mb-6">
+              <strong class="text-zinc-200">Challenge:</strong> Client needed a faster payment analytics dashboard.<br/>
+              <strong class="text-zinc-200">Result:</strong> Reduced checkout drop-off by 35% with full-stack optimization.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-2">
+              <span class="px-2.5 py-1 bg-obsidian border border-zinc-800 rounded text-[11px] text-zinc-300">React / Next.js</span>
+              <span class="px-2.5 py-1 bg-obsidian border border-zinc-800 rounded text-[11px] text-zinc-300">Node.js</span>
+              <span class="px-2.5 py-1 bg-obsidian border border-zinc-800 rounded text-[11px] text-zinc-300">PostgreSQL</span>
+            </div>
+          </div>
+        </div>
+        <div class="px-6 sm:px-8 py-3.5 sm:py-4 bg-obsidian/60 border-t border-zinc-800 flex gap-6 text-xs sm:text-sm font-medium">
+          <a href="#" class="text-crimson hover:underline">Live Demo →</a>
+          <a href="#" class="text-zinc-400 hover:text-white">Source Code</a>
+        </div>
+      </article>
+
+      <article class="bg-charcoal/80 backdrop-blur border border-zinc-800 rounded-xl overflow-hidden flex flex-col justify-between hover:border-crimson transition group">
+        <div>
+          <div class="relative h-44 sm:h-48 w-full overflow-hidden bg-obsidian border-b border-zinc-800">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1000" alt="E-Commerce Analytics" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-transparent to-transparent"></div>
+          </div>
+          <div class="p-6 sm:p-8">
+            <div class="flex items-center justify-between text-[11px] sm:text-xs text-crimson font-semibold uppercase tracking-wider mb-3">
+              <span>E-Commerce / Custom API</span>
+              <span>2026</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold mb-3">SwiftCart Storefront</h3>
+            <p class="text-zinc-400 text-xs sm:text-sm leading-relaxed mb-6">
+              <strong class="text-zinc-200">Challenge:</strong> Slow legacy store hurting mobile conversions.<br/>
+              <strong class="text-zinc-200">Result:</strong> Boosted mobile conversion rates by 42% with sub-second page loads.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-2">
+              <span class="px-2.5 py-1 bg-obsidian border border-zinc-800 rounded text-[11px] text-zinc-300">TypeScript</span>
+              <span class="px-2.5 py-1 bg-obsidian border border-zinc-800 rounded text-[11px] text-zinc-300">Tailwind CSS</span>
+              <span class="px-2.5 py-1 bg-obsidian border border-zinc-800 rounded text-[11px] text-zinc-300">GraphQL</span>
+            </div>
+          </div>
+        </div>
+        <div class="px-6 sm:px-8 py-3.5 sm:py-4 bg-obsidian/60 border-t border-zinc-800 flex gap-6 text-xs sm:text-sm font-medium">
+          <a href="#" class="text-crimson hover:underline">Live Demo →</a>
+          <a href="#" class="text-zinc-400 hover:text-white">Source Code</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Client Testimonials Section (4 Verified Clients with Portraits) -->
+  <section id="testimonials" class="bg-charcoal/60 backdrop-blur-md border-y border-zinc-800/80 py-16 sm:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <h2 class="text-2xl sm:text-3xl font-bold mb-2 sm:mb-3">Verified Client Feedback</h2>
+      <p class="text-zinc-400 text-sm sm:text-base mb-8 sm:mb-12 max-w-2xl">What verified founders and tech leaders say about working with me.</p>
+
+      <div class="grid md:grid-cols-2 gap-6 sm:gap-8">
+        
+        <!-- Testimonial 1 -->
+        <div class="p-6 sm:p-8 bg-obsidian/80 backdrop-blur border border-zinc-800 hover:border-crimson/50 transition rounded-xl flex flex-col justify-between">
+          <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed italic mb-6">
+            "Emmanuel delivered our web application weeks ahead of schedule. His architectural decisions kept our cloud costs low and performance blazing fast. Absolute professional."
+          </p>
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200" alt="Jason Davis" class="w-10 h-10 rounded-full object-cover border border-crimson/50" />
+              <div>
+                <p class="text-xs sm:text-sm font-semibold text-white flex items-center gap-1.5">
+                  Jason Davis
+                  <span class="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-crimson text-white text-[9px]">✓</span>
+                </p>
+                <p class="text-[11px] sm:text-xs text-zinc-400">CTO, TechVenture Labs</p>
+              </div>
+            </div>
+            <span class="text-[9px] sm:text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-crimson/10 text-crimson border border-crimson/30 font-semibold">Verified</span>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="p-6 sm:p-8 bg-obsidian/80 backdrop-blur border border-zinc-800 hover:border-crimson/50 transition rounded-xl flex flex-col justify-between">
+          <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed italic mb-6">
+            "Finding a developer who understands both clean code and business conversions is rare. Emmanuel rebuilt our storefront and our mobile conversion rates jumped immediately."
+          </p>
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=200" alt="Sarah Aliyu" class="w-10 h-10 rounded-full object-cover border border-crimson/50" />
+              <div>
+                <p class="text-xs sm:text-sm font-semibold text-white flex items-center gap-1.5">
+                  Sarah Aliyu
+                  <span class="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-crimson text-white text-[9px]">✓</span>
+                </p>
+                <p class="text-[11px] sm:text-xs text-zinc-400">Founder, SwiftCart Commerce</p>
+              </div>
+            </div>
+            <span class="text-[9px] sm:text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-crimson/10 text-crimson border border-crimson/30 font-semibold">Verified</span>
+          </div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="p-6 sm:p-8 bg-obsidian/80 backdrop-blur border border-zinc-800 hover:border-crimson/50 transition rounded-xl flex flex-col justify-between">
+          <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed italic mb-6">
+            "Working with Emmanuel was seamless. He integrated our payment systems and APIs cleanly, and the documentation he left behind made team handoff effortless."
+          </p>
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=200" alt="Marcus Vance" class="w-10 h-10 rounded-full object-cover border border-crimson/50" />
+              <div>
+                <p class="text-xs sm:text-sm font-semibold text-white flex items-center gap-1.5">
+                  Marcus Vance
+                  <span class="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-crimson text-white text-[9px]">✓</span>
+                </p>
+                <p class="text-[11px] sm:text-xs text-zinc-400">Product Lead, PayFlow</p>
+              </div>
+            </div>
+            <span class="text-[9px] sm:text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-crimson/10 text-crimson border border-crimson/30 font-semibold">Verified</span>
+          </div>
+        </div>
+
+        <!-- Testimonial 4 -->
+        <div class="p-6 sm:p-8 bg-obsidian/80 backdrop-blur border border-zinc-800 hover:border-crimson/50 transition rounded-xl flex flex-col justify-between">
+          <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed italic mb-6">
+            "His eye for modern UX and responsive performance is top-tier. Our users love the interactive components and speed of the new platform he built for us."
+          </p>
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=200" alt="Elena Rostova" class="w-10 h-10 rounded-full object-cover border border-crimson/50" />
+              <div>
+                <p class="text-xs sm:text-sm font-semibold text-white flex items-center gap-1.5">
+                  Elena Rostova
+                  <span class="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-crimson text-white text-[9px]">✓</span>
+                </p>
+                <p class="text-[11px] sm:text-xs text-zinc-400">CEO, Nexus Cloud</p>
+              </div>
+            </div>
+            <span class="text-[9px] sm:text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-crimson/10 text-crimson border border-crimson/30 font-semibold">Verified</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Tech Stack Section -->
+  <section id="stack" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+    <h2 class="text-xl sm:text-2xl font-bold mb-6 sm:mb-8">Core Technologies</h2>
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 text-xs sm:text-sm">
+      <div class="p-4 bg-charcoal/80 backdrop-blur border border-zinc-800 hover:border-crimson/40 transition rounded-lg">
+        <span class="text-crimson font-bold block mb-1 text-[11px] sm:text-xs uppercase">Frontend</span>
+        <span class="text-zinc-300">React, Next.js, TypeScript, Tailwind CSS, HTML5</span>
+      </div>
+      <div class="p-4 bg-charcoal/80 backdrop-blur border border-zinc-800 hover:border-crimson/40 transition rounded-lg">
+        <span class="text-crimson font-bold block mb-1 text-[11px] sm:text-xs uppercase">Backend</span>
+        <span class="text-zinc-300">Node.js, Express, REST APIs, GraphQL</span>
+      </div>
+      <div class="p-4 bg-charcoal/80 backdrop-blur border border-zinc-800 hover:border-crimson/40 transition rounded-lg">
+        <span class="text-crimson font-bold block mb-1 text-[11px] sm:text-xs uppercase">Database</span>
+        <span class="text-zinc-300">PostgreSQL, MongoDB, Redis, Supabase</span>
+      </div>
+      <div class="p-4 bg-charcoal/80 backdrop-blur border border-zinc-800 hover:border-crimson/40 transition rounded-lg">
+        <span class="text-crimson font-bold block mb-1 text-[11px] sm:text-xs uppercase">Tools & Cloud</span>
+        <span class="text-zinc-300">Git, GitHub, Vercel, AWS, Docker</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-20 border-t border-zinc-800">
+    <h2 class="text-2xl font-bold mb-8 text-center">Frequently Asked Questions</h2>
+    <div class="space-y-4">
+      <details class="bg-charcoal/60 border border-zinc-800 rounded-xl p-5 group">
+        <summary class="font-semibold cursor-pointer text-sm sm:text-base text-white flex justify-between items-center">
+          What is your typical turnaround time for an MVP?
+          <span class="text-crimson group-open:rotate-180 transition">▼</span>
+        </summary>
+        <p class="text-zinc-400 text-xs sm:text-sm mt-3 leading-relaxed">
+          Most MVPs take anywhere between 2 to 4 weeks from kickoff to production deployment, depending on core feature complexity.
+        </p>
+      </details>
+      <details class="bg-charcoal/60 border border-zinc-800 rounded-xl p-5 group">
+        <summary class="font-semibold cursor-pointer text-sm sm:text-base text-white flex justify-between items-center">
+          How do we handle communication and project updates?
+          <span class="text-crimson group-open:rotate-180 transition">▼</span>
+        </summary>
+        <p class="text-zinc-400 text-xs sm:text-sm mt-3 leading-relaxed">
+          We stay connected via Slack/WhatsApp for quick chats, and I provide weekly milestone demo links so you can test features as they are built.
+        </p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-24 border-t border-zinc-800">
+    <div class="bg-charcoal/80 backdrop-blur-md border border-crimson/40 rounded-2xl p-6 sm:p-10 shadow-2xl text-center">
+      <span class="text-xs uppercase tracking-widest text-crimson font-bold block mb-2">Let's Build Together</span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold mb-4">Ready to start your project?</h2>
+      <p class="text-zinc-400 text-sm sm:text-base max-w-xl mx-auto mb-8">
+        Send a direct message or book a chat. Choose your preferred channel below for an instant response.
+      </p>
+
+      <div class="flex flex-col sm:flex-row justify-center gap-4">
+        <a href="https://wa.me/2347043119870?text=Hi%20Atueyi,%20I%20saw%20your%20portfolio%20and%20I'd%20like%20to%20discuss%20a%20project." target="_blank" class="flex items-center justify-center gap-2 px-6 py-3.5 bg-whatsapp hover:bg-whatsappHover text-obsidian font-bold rounded-lg transition shadow-lg shadow-whatsapp/20 text-sm">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+          Chat on WhatsApp (07043119870)
+        </a>
+        <a href="mailto:atueyiemmanuel@gmail.com?subject=Project%20Inquiry" class="flex items-center justify-center gap-2 px-6 py-3.5 bg-charcoal hover:bg-zinc-900 border border-zinc-700 hover:border-crimson text-white font-semibold rounded-lg transition text-sm">
+          Send an Email
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating Phone Call Widget -->
+  <a href="tel:+2347043119870" aria-label="Call Me" class="phone-float">
+    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" width="28" height="28">
+      <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+    </svg>
+  </a>
+
+  <!-- Floating WhatsApp Widget -->
+  <a href="https://wa.me/2347043119870?text=Hi%20Atueyi,%20I%20saw%20your%20portfolio%20and%20I'd%20like%20to%20discuss%20a%20project." target="_blank" aria-label="Chat on WhatsApp" class="whatsapp-float">
+    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24" width="32" height="32">
+      <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+    </svg>
+  </a>
+
+  <!-- Project Inquiry Modal Popup -->
+  <div id="inquiry-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-obsidian/80 backdrop-blur-md hidden p-4">
+    <div class="bg-charcoal border border-crimson/50 rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative">
+      <button onclick="closeModal()" class="absolute top-4 right-4 text-zinc-400 hover:text-white text-xl font-bold cursor-pointer">×</button>
+      
+      <span class="text-xs uppercase tracking-widest text-crimson font-bold block mb-1">Let's Collaborate</span>
+      <h3 class="text-2xl font-bold mb-4">Start Your Project</h3>
+      <p class="text-zinc-400 text-xs sm:text-sm mb-6">Fill out these quick details and I'll get back to you within 24 hours.</p>
+
+      <form onsubmit="handleModalSubmit(event)" class="space-y-4 text-xs sm:text-sm">
+        <div>
+          <label class="block text-zinc-400 font-medium mb-1">Your Name</label>
+          <input type="text" required placeholder="e.g. Sarah Connor" class="w-full bg-obsidian border border-zinc-800 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-crimson" />
+        </div>
+        <div>
+          <label class="block text-zinc-400 font-medium mb-1">Email Address</label>
+          <input type="email" required placeholder="sarah@company.com" class="w-full bg-obsidian border border-zinc-800 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-crimson" />
+        </div>
+        <div>
+          <label class="block text-zinc-400 font-medium mb-1">Estimated Budget</label>
+          <select class="w-full bg-obsidian border border-zinc-800 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-crimson">
+            <option>$1,500 - $3,000 (MVP / Landing Page)</option>
+            <option>$3,500 - $6,000 (Full-Stack Web App)</option>
+            <option>$6,000+ (Enterprise / Custom SaaS)</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full py-3 bg-crimson hover:bg-crimsonHover text-white font-bold rounded-lg transition shadow-lg shadow-crimson/25 cursor-pointer mt-2">
+          Submit Inquiry →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-8 border-t border-zinc-800 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 gap-4">
+    <p>© 2026 Atueyi Emmanuel. All rights reserved.</p>
+    <div class="flex items-center gap-6">
+      <a href="https://github.com" target="_blank" class="hover:text-crimson transition">GitHub</a>
+      <a href="https://linkedin.com" target="_blank" class="hover:text-crimson transition">LinkedIn</a>
+      <a href="https://twitter.com" target="_blank" class="hover:text-crimson transition">Twitter / X</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
